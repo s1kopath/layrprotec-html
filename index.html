@@ -5,290 +5,482 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Layr Protec - After-Hours Property Inspection App</title>
-    <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        :root {
-            --primary: #0066cc;
-            --primary-light: #0052a3;
-            --accent: #00d4ff;
-            --dark-bg: #0f0f0f;
-            --dark-surface: #1a1a1a;
-            --dark-border: #2d2d2d;
-            --text-primary: #ffffff;
-            --text-secondary: #b0b0b0;
-        }
-
         * {
-            color-scheme: dark;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            background-color: var(--dark-bg);
-            color: var(--text-primary);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
         }
 
-        .bg-dark {
-            background-color: var(--dark-bg);
+        /* Navigation */
+        nav {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
         }
 
-        .bg-surface {
-            background-color: var(--dark-surface);
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        .border-dark {
-            border-color: var(--dark-border);
-        }
-
-        .text-secondary {
-            color: var(--text-secondary);
-        }
-
-        .btn-primary {
-            background-color: var(--primary);
-            color: white;
-            padding: 12px 32px;
-            border-radius: 24px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--primary-light);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background-color: transparent;
-            color: white;
-            padding: 12px 32px;
-            border-radius: 24px;
-            font-weight: 600;
-            border: 2px solid var(--primary);
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .btn-secondary:hover {
-            background-color: var(--primary);
-            transform: translateY(-2px);
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, var(--accent), var(--primary));
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d9ff 0%, #00a8ff 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #00d9ff;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #00d9ff;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d9ff 0%, #00a8ff 100%);
+            color: #0f172a;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 217, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #00d9ff;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: 2px solid #00d9ff;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 217, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Features Section */
+        .features {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 5rem 2rem;
+            border-top: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #00d9ff;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 217, 255, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #00d9ff;
+        }
+
+        .feature-card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 2rem;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #00d9ff;
+            text-align: center;
+        }
+
+        .about-content {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 3rem;
+            border-radius: 10px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .about-content p {
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #00d9ff;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #cbd5e1;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            border-top: 1px solid rgba(99, 102, 241, 0.2);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #00d9ff;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-section a {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #00d9ff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(99, 102, 241, 0.2);
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero .description {
+                font-size: 1rem;
+            }
+
+            .features h2,
+            .about h2,
+            .cta h2 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+            }
+
+            .features,
+            .about,
+            .cta {
+                padding: 3rem 1rem;
+            }
+        }
     </style>
 </head>
 
-<body class="bg-dark">
+<body>
     <!-- Navigation -->
-    <nav class="border-b border-dark sticky top-0 z-50 bg-dark/95 backdrop-blur">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-2">
-                <img src="assets/logo/LAYRPROTEC.CREAM.ICON.png" alt="Layr Protec Logo"
-                    class="w-10 h-10 rounded">
-                <span class="text-xl font-bold">Layr Protec</span>
-            </div>
-            <div class="hidden md:flex gap-8 items-center text-secondary">
-                <a href="#features" class="hover:text-primary transition">Features</a>
-                <a href="#benefits" class="hover:text-primary transition">Benefits</a>
-                <a href="#about" class="hover:text-primary transition">About</a>
-            </div>
-            <div class="flex gap-3">
-                <button class="btn-primary text-sm">Get Started</button>
-            </div>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Layr Protec</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="#">Privacy</a></li>
+                <li><a href="#">Terms</a></li>
+                <li><a href="#">Account Deletion</a></li>
+            </ul>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
-        <div class="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-                <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-                    Next-Generation Property <span class="gradient-text">Inspections</span>
-                </h1>
-                <p class="text-xl text-secondary mb-8 leading-relaxed">
-                    Layr Protec transforms after-hours property inspections with guided workflows, real-time
-                    notifications, and actionable insights for your entire team.
-                </p>
-                <div class="flex gap-4 flex-wrap">
-                    <button class="btn-primary">Start Free Trial</button>
-                    <button class="btn-secondary">Watch Demo</button>
-                </div>
-            </div>
-            <div class="bg-surface border border-dark rounded-lg p-8 flex items-center justify-center h-96">
-                <svg class="w-32 h-32 text-primary opacity-50" fill="currentColor" viewBox="0 0 20 20">
-                    <path
-                        d="M10 1a4 4 0 014 4v5h-2V5a2 2 0 10-4 0v5H6V5a4 4 0 014-4zM2 10a6 6 0 0112 0v4h2v-4a8 8 0 10-16 0v4h2v-4z" />
-                </svg>
-            </div>
+    <section class="hero">
+        <h1>Layr Protec</h1>
+        <p class="subtitle">After-Hours Property Inspection App</p>
+        <p class="description">
+            Layr Protec is a next-generation mobile application designed to enhance property inspections during
+            after-hours. It offers a comprehensive solution for property management teams, combining guided inspections
+            to improve security, accountability, and operational efficiency. Unlike traditional tracking systems, Layr
+            Protec ensures that inspections are not only logged but also provide actionable insights, instantly
+            notifying relevant stakeholders about issues that need attention. The app empowers inspectors with tailored
+            prompts based on specific tasks or locations, ensuring a consistent and thorough inspection process. By
+            automating reporting and facilitating real-time communication, Layr Protec helps property managers reduce
+            risks, address problems proactively, and enhance overall property security during off-hours.
+        </p>
+        <div class="hero-buttons">
+            <a href="#features" class="btn-primary">Get Started</a>
+            <a href="#about" class="btn-secondary">Learn More</a>
         </div>
     </section>
 
     <!-- Features Section -->
-    <section id="features" class="bg-surface border-t border-dark py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-4xl font-bold mb-12 text-center">Why Layr Protec?</h2>
-            <div class="grid md:grid-cols-4 gap-6">
-                <div class="bg-dark border border-dark rounded-lg p-6">
-                    <div class="text-accent text-3xl mb-4">✓</div>
-                    <h3 class="text-xl font-semibold mb-3">Guided Inspections</h3>
-                    <p class="text-secondary">Tailored prompts based on specific tasks and locations ensure consistent,
-                        thorough inspections every time.</p>
+    <section id="features" class="features">
+        <div class="features-container">
+            <h2>Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Guided Inspections</h3>
+                    <p>Tailored prompts based on specific tasks or locations ensure a consistent and thorough inspection
+                        process every time.</p>
                 </div>
-                <div class="bg-dark border border-dark rounded-lg p-6">
-                    <div class="text-accent text-3xl mb-4">⚡</div>
-                    <h3 class="text-xl font-semibold mb-3">Real-Time Alerts</h3>
-                    <p class="text-secondary">Instantly notify stakeholders about issues that need attention during
-                        off-hours.</p>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Actionable Insights</h3>
+                    <p>Get more than just logs - receive actionable insights that help you make informed decisions
+                        quickly.</p>
                 </div>
-                <div class="bg-dark border border-dark rounded-lg p-6">
-                    <div class="text-accent text-3xl mb-4">📊</div>
-                    <h3 class="text-xl font-semibold mb-3">Actionable Insights</h3>
-                    <p class="text-secondary">Comprehensive reporting that provides meaningful data to improve security
-                        and operations.</p>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Real-Time Notifications</h3>
+                    <p>Instantly notify relevant stakeholders about issues that need immediate attention, ensuring
+                        nothing falls through the cracks.</p>
                 </div>
-                <div class="bg-dark border border-dark rounded-lg p-6">
-                    <div class="text-accent text-3xl mb-4">🔒</div>
-                    <h3 class="text-xl font-semibold mb-3">Full Accountability</h3>
-                    <p class="text-secondary">Track inspections with complete audit trails and accountability across
-                        your team.</p>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile-First Design</h3>
+                    <p>Built for inspectors on the go, with an intuitive interface that works seamlessly on mobile
+                        devices.</p>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Benefits Section -->
-    <section id="benefits" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div class="grid md:grid-cols-2 gap-12 items-center">
-            <div class="bg-surface border border-dark rounded-lg p-8 flex items-center justify-center h-96">
-                <svg class="w-32 h-32 text-primary opacity-50" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd"
-                        d="M2 9a1 1 0 011-1h2.323l.001.001a6.997 6.997 0 0113.352 0l.001-.001H18a1 1 0 011 1v2a1 1 0 01-1 1h-.571L16 15.071V16a2 2 0 01-2 2H6a2 2 0 01-2-2v-.929L3.571 12H3a1 1 0 01-1-1V9zm14 4.071L15.071 9H4.929L6 13.071V16h8v-2.929z"
-                        clip-rule="evenodd" />
-                </svg>
-            </div>
-            <div>
-                <h2 class="text-4xl font-bold mb-6">Reduce Risks & Improve Security</h2>
-                <ul class="space-y-4">
-                    <li class="flex gap-4">
-                        <span class="text-accent text-xl flex-shrink-0">→</span>
-                        <span class="text-secondary">Proactive problem detection during critical off-hours</span>
-                    </li>
-                    <li class="flex gap-4">
-                        <span class="text-accent text-xl flex-shrink-0">→</span>
-                        <span class="text-secondary">Automated workflows that eliminate manual reporting delays</span>
-                    </li>
-                    <li class="flex gap-4">
-                        <span class="text-accent text-xl flex-shrink-0">→</span>
-                        <span class="text-secondary">Enhanced team communication for faster incident response</span>
-                    </li>
-                    <li class="flex gap-4">
-                        <span class="text-accent text-xl flex-shrink-0">→</span>
-                        <span class="text-secondary">Complete visibility into property status at any time</span>
-                    </li>
-                </ul>
-                <button class="btn-primary mt-8">Learn More</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section class="bg-surface border-t border-dark py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-3 gap-8 text-center">
-                <div>
-                    <p class="text-4xl font-bold text-accent mb-2">75%</p>
-                    <p class="text-secondary">Faster incident response time</p>
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Automated Reporting</h3>
+                    <p>Save time with automated reporting that captures all inspection details and generates
+                        comprehensive reports.</p>
                 </div>
-                <div>
-                    <p class="text-4xl font-bold text-accent mb-2">99.8%</p>
-                    <p class="text-secondary">Inspection accuracy with guided workflows</p>
-                </div>
-                <div>
-                    <p class="text-4xl font-bold text-accent mb-2">24/7</p>
-                    <p class="text-secondary">Real-time monitoring and alerts</p>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Enhanced Security</h3>
+                    <p>Reduce risks and address problems proactively with comprehensive after-hours property security
+                        monitoring.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div class="bg-surface border border-dark rounded-lg p-12">
-            <h2 class="text-3xl font-bold mb-6">About Layr Protec</h2>
-            <p class="text-lg text-secondary leading-relaxed mb-4">
-                Layr Protec is a next-generation mobile application designed to enhance property inspections during
-                after-hours. It offers a comprehensive solution for property management teams, combining guided
-                inspections to improve security, accountability, and operational efficiency.
-            </p>
-            <p class="text-lg text-secondary leading-relaxed mb-4">
-                Unlike traditional tracking systems, Layr Protec ensures that inspections are not only logged but also
-                provide actionable insights, instantly notifying relevant stakeholders about issues that need attention.
-            </p>
-            <p class="text-lg text-secondary leading-relaxed">
-                The app empowers inspectors with tailored prompts based on specific tasks or locations, ensuring a
-                consistent and thorough inspection process. By automating reporting and facilitating real-time
-                communication, Layr Protec helps property managers reduce risks, address problems proactively, and
-                enhance overall property security during off-hours.
-            </p>
+    <section id="about" class="about">
+        <div class="about-container">
+            <h2>About Layr Protec</h2>
+            <div class="about-content">
+                <p>
+                    Layr Protec is a next-generation mobile application designed to enhance property inspections during
+                    after-hours. It offers a comprehensive solution for property management teams, combining guided
+                    inspections to improve security, accountability, and operational efficiency.
+                </p>
+                <p>
+                    Unlike traditional tracking systems, Layr Protec ensures that inspections are not only logged but
+                    also provide actionable insights, instantly notifying relevant stakeholders about issues that need
+                    attention.
+                </p>
+                <p>
+                    The app empowers inspectors with tailored prompts based on specific tasks or locations, ensuring a
+                    consistent and thorough inspection process. By automating reporting and facilitating real-time
+                    communication, Layr Protec helps property managers reduce risks, address problems proactively, and
+                    enhance overall property security during off-hours.
+                </p>
+            </div>
         </div>
     </section>
 
     <!-- CTA Section -->
-    <section class="bg-gradient-to-r from-blue-900/20 to-cyan-900/20 border-y border-dark py-16 mt-12">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-4xl font-bold mb-4">Ready to Transform Your Inspections?</h2>
-            <p class="text-xl text-secondary mb-8">Join leading property management companies using Layr Protec.</p>
-            <button class="btn-primary text-lg">Start Your Free Trial Today</button>
+    <section class="cta">
+        <div class="cta-content">
+            <h2>Transform Your Property Inspections</h2>
+            <p>Experience the next generation of property inspection management with Layr Protec.</p>
+            <a href="#features" class="btn-primary">Get Started</a>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-dark bg-dark py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-4 gap-8 mb-8">
-                <div>
-                    <h4 class="font-semibold mb-4">Product</h4>
-                    <ul class="space-y-2 text-secondary">
-                        <li><a href="#" class="hover:text-primary transition">Features</a></li>
-                        <li><a href="#" class="hover:text-primary transition">Pricing</a></li>
-                        <li><a href="#" class="hover:text-primary transition">Security</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-semibold mb-4">Company</h4>
-                    <ul class="space-y-2 text-secondary">
-                        <li><a href="#" class="hover:text-primary transition">About</a></li>
-                        <li><a href="#" class="hover:text-primary transition">Blog</a></li>
-                        <li><a href="#" class="hover:text-primary transition">Careers</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-semibold mb-4">Resources</h4>
-                    <ul class="space-y-2 text-secondary">
-                        <li><a href="#" class="hover:text-primary transition">Documentation</a></li>
-                        <li><a href="#" class="hover:text-primary transition">Support</a></li>
-                        <li><a href="#" class="hover:text-primary transition">Contact</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-semibold mb-4">Legal</h4>
-                    <ul class="space-y-2 text-secondary">
-                        <li><a href="#" class="hover:text-primary transition">Privacy</a></li>
-                        <li><a href="#" class="hover:text-primary transition">Terms</a></li>
-                        <li><a href="#" class="hover:text-primary transition">Cookies</a></li>
-                    </ul>
-                </div>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Product</h3>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
             </div>
-            <div class="border-t border-dark pt-8 text-center text-secondary">
-                <p>&copy; 2025 Layr Protec. All rights reserved.</p>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Delete Account</a></li>
+                </ul>
             </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="mailto:info@layrprotec.com">Email Support</a></li>
+                    <li><a href="#">Help Center</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Layr Protec. All rights reserved.</p>
         </div>
     </footer>
 
